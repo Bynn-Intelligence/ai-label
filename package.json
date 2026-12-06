@@ -1,0 +1,67 @@
+{
+  "name": "@widar/ai-label",
+  "version": "1.0.0",
+  "description": "A visible AI label for AI-generated images on your website, using the EU's AI icon. Runs in the browser and sends nothing anywhere.",
+  "keywords": [
+    "ai",
+    "ai-generated",
+    "label",
+    "disclosure",
+    "eu-ai-act",
+    "article-50",
+    "eu-icon",
+    "image",
+    "transparency",
+    "web-component"
+  ],
+  "license": "Apache-2.0",
+  "author": "Bynn Intelligence, Inc.",
+  "homepage": "https://github.com/Bynn-Intelligence/ai-label#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Bynn-Intelligence/ai-label.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Bynn-Intelligence/ai-label/issues"
+  },
+  "type": "module",
+  "main": "./dist/ai-label.js",
+  "module": "./dist/ai-label.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/ai-label.js"
+    },
+    "./script": "./dist/ai-label.min.js",
+    "./package.json": "./package.json"
+  },
+  "unpkg": "./dist/ai-label.min.js",
+  "jsdelivr": "./dist/ai-label.min.js",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": true,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check": "npm run typecheck && npm test && npm run build",
+    "prepublishOnly": "npm run check"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "happy-dom": "^21.0.4",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

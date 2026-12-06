@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>widar AI Label demo</title>
+<style>
+  :root { color-scheme: light; --ink: #16181d; --muted: #5d6470; --line: #e3e5ea; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: #fbfbfc; }
+  main { max-width: 860px; margin: 0 auto; padding: 48px 20px 120px; }
+  header { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; justify-content: space-between; margin-bottom: 28px; }
+  h1 { font-size: clamp(28px, 4vw, 40px); line-height: 1.1; letter-spacing: -0.02em; margin: 0; text-wrap: balance; }
+  p.lede { color: var(--muted); max-width: 62ch; margin: 10px 0 0; }
+  label.lang { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+  select { font: inherit; font-size: 15px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); }
+  .hero { display: block; width: 100%; height: auto; border-radius: 14px; }
+  h2 { font-size: 20px; margin: 48px 0 12px; letter-spacing: -0.01em; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .card { display: block; color: inherit; text-decoration: none; background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .card img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+  .card span { display: block; padding: 10px 14px 14px; font-weight: 600; }
+  .spacer { height: 70vh; display: grid; place-items: center; color: var(--muted); font-size: 14px; }
+  code { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: #eef0f3; padding: 2px 6px; border-radius: 6px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>widar AI Label</h1>
+      <p class="lede">Every image below carries <code>data-ai</code>. Scroll to see each label open when its image comes into view.</p>
+    </div>
+    <label class="lang">Language of the labels
+      <select id="lang"></select>
+    </label>
+  </header>
+
+  <img class="hero" src="valley.svg" alt="An illustrated valley at sunset" width="1200" height="800" data-ai="generated" data-ai-verify="https://widar.com/verify/example">
+
+  <div class="spacer">Keep scrolling</div>
+
+  <h2>In cards that link somewhere</h2>
+  <div class="grid">
+    <a class="card" href="#night"><img src="night.svg" alt="An illustrated night sky" data-ai data-ai-tone="white"><span>White icon on a dark image</span></a>
+    <a class="card" href="#coast"><img src="coast.svg" alt="An illustrated coast" data-ai="modified" data-ai-position="top-right"><span>Partly modified, top right</span></a>
+  </div>
+
+  <div class="spacer">Keep scrolling</div>
+</main>
+<script src="../dist/ai-label.min.js"></script>
+<script>
+  const names = new Intl.DisplayNames(["en"], { type: "language" });
+  const select = document.getElementById("lang");
+  const langs = window.widarAiLabel.LANGUAGES.map((code) => ({ code, name: names.of(code) })).sort((a, b) => a.name.localeCompare(b.name));
+  for (const l of langs) select.add(new Option(`${l.name} (${new Intl.DisplayNames([l.code], { type: "language" }).of(l.code)})`, l.code));
+  select.value = "en";
+  select.addEventListener("change", () => { document.documentElement.lang = select.value; });
+</script>
+</body>
+</html>
