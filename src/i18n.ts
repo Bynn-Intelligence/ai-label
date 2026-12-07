@@ -212,8 +212,8 @@ export const STRINGS: Record<string, Strings> = {
     checkContent: "Deze inhoud controleren",
   },
   pl: {
-    generated: "wygenerowano",
-    modified: "zmieniono",
+    generated: "wygenerowane",
+    modified: "zmienione",
     imageGenerated: "Ten obraz został wygenerowany przy użyciu AI.",
     imageModified: "Ten obraz został częściowo zmieniony przy użyciu AI.",
     contentGenerated: "Ta treść została wygenerowana przy użyciu AI.",
