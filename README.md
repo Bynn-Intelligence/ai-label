@@ -17,7 +17,7 @@ It runs entirely in the reader's browser. It makes no network requests, sets no 
 With a script tag:
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/@widar/ai-label@1/dist/ai-label.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@widar.com/ai-label@1/dist/ai-label.min.js" defer></script>
 ```
 
 To pin an exact version with Subresource Integrity, use a full version number, such as `@1.0.0`, with the `integrity` hash jsDelivr shows for that file.
@@ -25,11 +25,11 @@ To pin an exact version with Subresource Integrity, use a full version number, s
 Or from npm:
 
 ```sh
-npm install @widar/ai-label
+npm install @widar.com/ai-label
 ```
 
 ```js
-import "@widar/ai-label";
+import "@widar.com/ai-label";
 ```
 
 Then tag each AI-generated image:
@@ -80,7 +80,7 @@ The icon itself always reads "AI", as the Commission publishes it. The word besi
 The label starts by itself. To change its settings, call `start` again:
 
 ```js
-import { start, stop, refresh } from "@widar/ai-label";
+import { start, stop, refresh } from "@widar.com/ai-label";
 
 start({
   lang: "fr",            // every label in French, unless an image sets data-ai-lang
@@ -95,7 +95,7 @@ refresh();  // looks for new tagged images now, instead of on the next frame
 With the script tag, the same settings go on the tag itself, and the functions are on `window.widarAiLabel`:
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/@widar/ai-label@1/dist/ai-label.min.js" data-lang="fr" data-hold="5000" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@widar.com/ai-label@1/dist/ai-label.min.js" data-lang="fr" data-hold="5000" defer></script>
 ```
 
 ### React, Vue, Svelte and server rendering
@@ -103,7 +103,7 @@ With the script tag, the same settings go on the tag itself, and the functions a
 Import the package once, anywhere in your app, and add `data-ai` to your images as an ordinary attribute:
 
 ```jsx
-import "@widar/ai-label";
+import "@widar.com/ai-label";
 
 export function Hero() {
   return <img src="/hero.jpg" alt="A city at night" data-ai />;

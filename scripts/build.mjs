@@ -4,7 +4,7 @@ import { execFileSync } from "node:child_process";
 import { readFileSync, rmSync } from "node:fs";
 
 const { version } = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
-const banner = `/*! @widar/ai-label ${version} | Apache-2.0 | EU icons: European Commission, free to use */`;
+const banner = `/*! @widar.com/ai-label ${version} | Apache-2.0 | EU icons: European Commission, free to use */`;
 
 rmSync(new URL("../dist", import.meta.url), { recursive: true, force: true });
 const common = { bundle: true, target: ["es2020", "safari15"], banner: { js: banner }, legalComments: "none", logLevel: "warning" };
