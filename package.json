@@ -1,6 +1,6 @@
 {
   "name": "@widar.com/ai-label",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A visible AI label for AI-generated images on your website, using the EU's AI icon. Runs in the browser and sends nothing anywhere.",
   "keywords": [
     "ai",
